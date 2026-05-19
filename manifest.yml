@@ -1,0 +1,37 @@
+modules:
+  jira:issuePanel:
+    - key: project-links
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Project Links
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:adminPage:
+    - key: project-links-schemes-admin
+      resource: admin-schemes
+      resolver:
+        function: resolver
+      render: native
+      title: Project Links schemes
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: admin-schemes
+    path: src/frontend/admin-page.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - manage:jira-project
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/fake-app-id
